@@ -47,7 +47,7 @@ val isCanary = findProperty("canary")?.toString()?.toBoolean() == true
 
 android {
     namespace = "re.muwmix.yuma"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
     applicationId = "re.muwmix.yumaplayer"
