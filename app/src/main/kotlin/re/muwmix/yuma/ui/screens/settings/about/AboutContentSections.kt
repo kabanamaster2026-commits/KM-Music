@@ -114,43 +114,15 @@ internal fun AboutSuccessContent(
     listState: LazyListState,
     onRetryContributors: () -> Unit = {},
 ) {
-    LazyColumn(
-        state = listState,
-        modifier = modifier,
-        contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+    Box(
+        modifier = modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center,
     ) {
-        item(key = "identity", contentType = "about_identity") {
-            AboutContentContainer {
-                AboutIdentityCard(
-                    model = model,
-                    onOpenUri = onOpenUri,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-
-        item(key = "lead_developer", contentType = "about_lead_developer") {
-            AboutContentContainer {
-                LeadDeveloperSection(
-                    member = model.leadDeveloper,
-                    onOpenUri = onOpenUri,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-
-        item(key = "contributors", contentType = "about_contributors") {
-            AboutContentContainer {
-                ContributorsSection(
-                    state = model.contributorsState,
-                    readMoreUrl = model.contributorsReadMoreUrl,
-                    onOpenProfile = onOpenUri,
-                    onRetry = onRetryContributors,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
+        Text(
+            text = "KM MUSIC by Neves",
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
