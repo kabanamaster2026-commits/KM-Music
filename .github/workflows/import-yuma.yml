@@ -64,3 +64,35 @@ jobs:
           git commit -m "Importar código original completo e aplicar marca KM TV" || echo "Sem alterações para commit"
           git pull --rebase origin main
           git push
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Aceitar licenças e instalar SDK / CMake
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-37" "cmake;3.22.1"
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compilar versão Android TV
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleGmsTvUniversalDebug --stacktrace
+
+      - name: Compilar versão tablet e telemóvel
+        run: |
+          ./gradlew :app:assembleGmsMobileUniversalDebug --stacktrace
+
+      - name: Publicar APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: KM-TV-APKs
+          path: |
+            app/build/outputs/apk/gms/tv/universal/debug/*.apk
+            app/build/outputs/apk/gms/mobile/universal/debug/*.apk
+          if-no-files-found: error
