@@ -1,4 +1,5 @@
-name: Android APK
+name: KM TV Android APK
+
 on:
   push:
     branches: [ main ]
@@ -13,20 +14,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up JDK 17
+
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle assembleDebug
-      - name: Upload APK
+          java-version: '21'
+
+      - name: Build KM TV for Android TV (universal)
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleGmsTvUniversalDebug --stacktrace
+
+      - name: Build KM TV for tablet/mobile (universal)
+        run: |
+          ./gradlew :app:assembleGmsMobileUniversalDebug --stacktrace
+
+      - name: Upload Android APKs
         uses: actions/upload-artifact@v4
         with:
-          name: KM-Music-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: KM-TV-APKs
+          path: |
+            app/build/outputs/apk/gms/tv/universal/debug/*.apk
+            app/build/outputs/apk/gms/mobile/universal/debug/*.apk
           if-no-files-found: error
