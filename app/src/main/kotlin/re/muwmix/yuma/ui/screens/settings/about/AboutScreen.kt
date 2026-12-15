@@ -126,17 +126,7 @@ internal fun AboutScreenContent(
             onBack = onNavigateUp,
             onBackLongClick = onNavigateHome,
             progressProvider = { collapseProgressState.value },
-            actions = {
-                if (state is AboutScreenState.Success) {
-                    AboutOverflowMenu(
-                        expanded = state.model.isOverflowMenuExpanded,
-                        onShowMenu = onShowOverflowMenu,
-                        onDismissMenu = onDismissOverflowMenu,
-                        onOpenTranslationContributors = onOpenTranslationContributors,
-                        onOpenDependencyLicenses = onOpenDependencyLicenses,
-                    )
-                }
-            },
+            actions = {},
         ) { innerPadding ->
             val stateModifier =
                 Modifier
@@ -189,13 +179,5 @@ internal fun AboutScreenContent(
             }
         }
 
-        if (state is AboutScreenState.Success) {
-            AboutFullScreenDialogs(
-                model = state.model,
-                onDismiss = onDismissDialog,
-                onRetryTranslationContributors = onRetryTranslationContributors,
-                onRetryDependencyLicenses = onRetryDependencyLicenses,
-            )
-        }
     }
 }
