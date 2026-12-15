@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
             KMTheme {
                 KMHome(
                     player = exo,
-                    onDispose = { exo.release() }
+                    disposePlayer = { exo.release() }
                 )
             }
         }
