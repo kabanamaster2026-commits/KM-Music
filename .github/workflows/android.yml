@@ -1,4 +1,4 @@
-name: KM TV Android APK
+name: KM Music Android APK
 
 on:
   push:
@@ -23,20 +23,21 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build KM TV for Android TV (universal)
+      - name: Build KM Music for Android TV (universal)
         run: |
           chmod +x ./gradlew
           ./gradlew :app:assembleGmsTvUniversalDebug --stacktrace
 
-      - name: Build KM TV for tablet/mobile (universal)
+      - name: Build KM Music for tablet/mobile (universal)
         run: |
           ./gradlew :app:assembleGmsMobileUniversalDebug --stacktrace
+
+      - name: List generated APKs
+        run: find app/build/outputs -type f -name '*.apk' -print
 
       - name: Upload Android APKs
         uses: actions/upload-artifact@v4
         with:
-          name: KM-TV-APKs
-          path: |
-            app/build/outputs/apk/gms/tv/universal/debug/*.apk
-            app/build/outputs/apk/gms/mobile/universal/debug/*.apk
+          name: KM-Music-APKs
+          path: app/build/outputs/**/*.apk
           if-no-files-found: error
