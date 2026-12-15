@@ -1,6 +1,10 @@
 name: Importar código original YumaPlayer para KM TV
 
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/import-yuma.yml'
   workflow_dispatch:
 
 permissions:
