@@ -62,7 +62,7 @@ private fun KMTheme(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun KMHome(player: ExoPlayer, onDispose: () -> Unit) {
+private fun KMHome(player: ExoPlayer, disposePlayer: () -> Unit) {
     var tracks by remember { mutableStateOf<List<Track>>(emptyList()) }
     var selected by remember { mutableIntStateOf(-1) }
     var playing by remember { mutableStateOf(false) }
@@ -77,7 +77,7 @@ private fun KMHome(player: ExoPlayer, onDispose: () -> Unit) {
             }
         }
         player.addListener(listener)
-        onDispose { player.removeListener(listener); onDispose() }
+        onDispose { player.removeListener(listener); disposePlayer() }
     }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
